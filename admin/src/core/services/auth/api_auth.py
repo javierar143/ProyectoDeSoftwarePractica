@@ -12,6 +12,7 @@ from src.core.services.auth.api_token import hash_token
 from src.core.services.auth import jwt_service
 from src.core.services.auth import google_identity
 from src.core.services.usuarios import rol as rol_service
+from src.core.services.roles import GOOGLE_ALLOWED_ROLES
 
 class UsuarioBloqueadoError(Exception):
     """Indica que las credenciales son correctas pero la cuenta está bloqueada."""
@@ -24,12 +25,6 @@ class GoogleLoginTokenInvalidError(Exception):
 class GoogleLoginAccessDeniedError(Exception):
     """El usuario local no existe, está inactivo o no tiene rol permitido."""
 
-
-GOOGLE_ALLOWED_ROLES = {
-    "Jefe de Servicio",
-    "Servicio de Alimentación",
-    "Sector Comedor",
-}
 
 ACCOUNT_BLOCKED_CODE = "ACCOUNT_BLOCKED"
 

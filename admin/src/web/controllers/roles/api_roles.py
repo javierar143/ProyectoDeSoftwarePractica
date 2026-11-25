@@ -1,9 +1,15 @@
 
 """Endpoints de la API para consultar los roles operativos."""
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, abort, jsonify
 
 from src.core.services.usuarios import rol as rol_service
+from src.core.services.roles import (
+    ROL_JEFE_SERVICIO,
+    ROL_SECTOR_COMEDOR,
+    ROL_SERVICIO_ALIMENTACION,
+    ROLES_OPERATIVOS,
+)
 from src.web.decorators.api import authenticate_api_request
 
 
@@ -31,17 +37,11 @@ def listar_roles_operativos():
         for rol in roles
     }
 
-    nombres_requeridos = (
-        "Jefe de Servicio",
-        "Servicio de Alimentación",
-        "Sector Comedor",
-    )
-
-    if not all(nombre in roles_por_nombre for nombre in nombres_requeridos):
+    if not all(nombre in roles_por_nombre for nombre in ROLES_OPERATIVOS):
         abort(500, description="No se encuentran todos los roles operativos.")
 
     return jsonify({
-        "jefeServicio": roles_por_nombre["Jefe de Servicio"],
-        "servicioAlimentacion": roles_por_nombre["Servicio de Alimentación"],
-        "sectorComedor": roles_por_nombre["Sector Comedor"],
+        "jefeServicio": roles_por_nombre[ROL_JEFE_SERVICIO],
+        "servicioAlimentacion": roles_por_nombre[ROL_SERVICIO_ALIMENTACION],
+        "sectorComedor": roles_por_nombre[ROL_SECTOR_COMEDOR],
     }), 200

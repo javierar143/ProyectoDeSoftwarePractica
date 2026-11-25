@@ -11,6 +11,7 @@ from src.core.models.SectorCompuestoPorPersonal import (
     SectorCompuestoPorPersonal,
 )
 from src.core.models.Usuario import Usuario
+from src.core.services.roles import ROL_JEFE_SERVICIO
 
 
 def load_asignaciones_jefes_sector() -> dict:
@@ -26,7 +27,7 @@ def load_asignaciones_jefes_sector() -> dict:
         select(Usuario)
         .join(Rol, Rol.idRol == Usuario.idRol)
         .where(
-            Rol.nombre == "Jefe de Servicio",
+            Rol.nombre == ROL_JEFE_SERVICIO,
             Usuario.idSector.is_(None),
         )
     ).scalars().all()
