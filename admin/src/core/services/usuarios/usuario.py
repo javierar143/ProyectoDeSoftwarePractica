@@ -10,6 +10,7 @@ from src.core.database import db
 from src.core.models.Usuario import Usuario
 from src.core.repositories.usuarios import rol
 from src.core.repositories.usuarios import usuario as repo_usuario
+from src.core.services.roles import ROL_ADMINISTRADOR
 from src.core.security.admin_privileges import (
     require_admin_privilege_change,
 )
@@ -202,7 +203,7 @@ def set_active(user_id: int, is_active: bool) -> Usuario | None:
         usuario_actual.isSystemAdmin
         or (
             rol_actual is not None
-            and rol_actual.nombre == "Administrador"
+            and rol_actual.nombre == ROL_ADMINISTRADOR
         )
     )
 

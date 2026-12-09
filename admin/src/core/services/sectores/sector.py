@@ -5,8 +5,7 @@ from src.core.models.Usuario import Usuario
 from src.core.repositories.sectores import sector as repo_sector
 from src.core.repositories.usuarios import rol as repo_rol
 from src.core.repositories.usuarios import usuario as repo_usuario
-
-ROL_JEFE = "Jefe de Servicio"
+from src.core.services.roles import ROL_JEFE_SERVICIO
 
 
 class SectorError(Exception):
@@ -38,7 +37,7 @@ def assert_sector_usable(id_sector: int) -> Sector:
 
 def _get_id_rol_jefe() -> int:
     """Obtiene el id del rol Jefe de Servicio o falla si no fue cargado."""
-    rol = repo_rol.get_by_name(ROL_JEFE)
+    rol = repo_rol.get_by_name(ROL_JEFE_SERVICIO)
     if rol is None:
         raise SectorError("No existe el rol Jefe de Servicio en la base de datos.")
     return rol.idRol

@@ -113,7 +113,7 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = accessToken
     localStorage.setItem('token', accessToken)
 
-    scheduleTokenRefresh()
+    scheduleTokenRefresh() //renovacion preventiva para el sector comedor
   }
 
   /**

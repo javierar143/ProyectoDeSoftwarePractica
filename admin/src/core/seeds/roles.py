@@ -5,14 +5,10 @@ from sqlalchemy import select
 
 from src.core.database import db
 from src.core.models.Rol import Rol
+from src.core.services.roles import ROLES_CATALOGO
 
 
-ROLES_INICIALES = (
-    "Administrador",
-    "Jefe de Servicio",
-    "Servicio de Alimentación",
-    "Sector Comedor",
-)
+ROLES_INICIALES = ROLES_CATALOGO
 
 
 def load_roles() -> None:

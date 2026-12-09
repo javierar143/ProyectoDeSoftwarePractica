@@ -12,6 +12,7 @@ from src.core.services.auth.api_token import hash_token
 from src.core.services.auth import jwt_service
 from src.core.services.auth import google_identity
 from src.core.services.usuarios import rol as rol_service
+from src.core.services.roles import ROLES_OPERATIVOS
 
 class UsuarioBloqueadoError(Exception):
     """Indica que las credenciales son correctas pero la cuenta está bloqueada."""
@@ -25,13 +26,17 @@ class GoogleLoginAccessDeniedError(Exception):
     """El usuario local no existe, está inactivo o no tiene rol permitido."""
 
 
-GOOGLE_ALLOWED_ROLES = {
-    "Jefe de Servicio",
-    "Servicio de Alimentación",
-    "Sector Comedor",
-}
+class PortalAccessDeniedError(Exception):
+    """Indica que el usuario no tiene un rol operativo para acceder al Portal."""
+
 
 ACCOUNT_BLOCKED_CODE = "ACCOUNT_BLOCKED"
+
+
+def _has_operational_role(user: Usuario) -> bool:
+    """Comprueba si el usuario tiene asignado un rol operativo habilitado."""
+    role = rol_service.get_by_id(user.idRol)
+    return role is not None and role.nombre in ROLES_OPERATIVOS
 
 
 def _issue_tokens(user_id: int) -> dict[str, str]:
@@ -77,6 +82,9 @@ def login(email: str, password: str) -> dict[str, str] | None:
     if not stored_user.isActive:
         raise UsuarioBloqueadoError
 
+    if not _has_operational_role(stored_user):
+        raise PortalAccessDeniedError
+
     return _issue_tokens(stored_user.id_user)
 
 
@@ -92,9 +100,8 @@ def login_with_google(id_token: str) -> dict[str, str]:
     if stored_user is None or not stored_user.isActive:
         raise GoogleLoginAccessDeniedError
 
-    role = rol_service.get_by_id(stored_user.idRol)
-    if role is None or role.nombre not in GOOGLE_ALLOWED_ROLES:
-        raise GoogleLoginAccessDeniedError
+    if not _has_operational_role(stored_user):
+        raise PortalAccessDeniedError
 
     return _issue_tokens(stored_user.id_user)
 
@@ -121,6 +128,9 @@ def refresh_access_token(token: str) -> str | None:
                 raise UsuarioBloqueadoError
 
             if user is not None:
+                if not _has_operational_role(user):
+                    raise PortalAccessDeniedError
+
                 access_token = jwt_service.generate_access_token(
                     stored_token.id_user
                 )
