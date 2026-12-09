@@ -6,6 +6,12 @@ from src.core.database import db
 from src.core.models.Permiso import Permiso
 from src.core.models.Rol import Rol
 from src.core.models.RolPoseePermiso import RolPoseePermiso
+from src.core.services.roles import (
+    ROL_ADMINISTRADOR,
+    ROL_JEFE_SERVICIO,
+    ROL_SECTOR_COMEDOR,
+    ROL_SERVICIO_ALIMENTACION,
+)
 
 
 PERMISOS_USUARIOS = (
@@ -48,9 +54,9 @@ PERMISOS_PERSONAL = (
 )
 
 PERMISOS_POR_ROL = {
-    "Administrador": PERMISOS_USUARIOS + PERMISOS_PERSONAL,
-    "Servicio de Alimentación": PERMISOS_PERSONAL + PERMISOS_SECTORES + PERMISOS_CUPOS + PERMISOS_RESUMENES,
-    "Jefe de Servicio": (
+    ROL_ADMINISTRADOR: PERMISOS_USUARIOS + PERMISOS_PERSONAL,
+    ROL_SERVICIO_ALIMENTACION: PERMISOS_PERSONAL + PERMISOS_SECTORES + PERMISOS_CUPOS + PERMISOS_RESUMENES,
+    ROL_JEFE_SERVICIO: (
         "personal_index",
         "personal_new",
         "personal_update",
@@ -60,7 +66,7 @@ PERMISOS_POR_ROL = {
         "summaries_index",
         "quotas_index",
     ),
-    "Sector Comedor": (
+    ROL_SECTOR_COMEDOR: (
         "personal_index",
         "personal_manage_all_sectors",
     )+ PERMISOS_SECTORES + (

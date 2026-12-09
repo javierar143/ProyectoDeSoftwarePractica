@@ -1,0 +1,21 @@
+"""Catálogo de nombres y clasificaciones de roles de la aplicación."""
+
+ROL_ADMINISTRADOR = "Administrador"
+ROL_JEFE_SERVICIO = "Jefe de Servicio"
+ROL_SERVICIO_ALIMENTACION = "Servicio de Alimentación"
+ROL_SECTOR_COMEDOR = "Sector Comedor"
+
+ROLES_CATALOGO = (
+    ROL_ADMINISTRADOR,
+    ROL_JEFE_SERVICIO,
+    ROL_SERVICIO_ALIMENTACION,
+    ROL_SECTOR_COMEDOR,
+)
+
+ROLES_OPERATIVOS = frozenset({
+    ROL_JEFE_SERVICIO,
+    ROL_SERVICIO_ALIMENTACION,
+    ROL_SECTOR_COMEDOR,
+})
+
+GOOGLE_ALLOWED_ROLES = ROLES_OPERATIVOS

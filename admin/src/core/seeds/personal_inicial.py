@@ -15,6 +15,7 @@ from src.core.security.password import hash_password
 from src.core.models.Sector import Sector
 from src.core.repositories.personal import personal as repo_personal
 from src.core.models.SectorCompuestoPorPersonal import SectorCompuestoPorPersonal
+from src.core.services.roles import ROL_ADMINISTRADOR, ROL_JEFE_SERVICIO, ROL_SECTOR_COMEDOR, ROL_SERVICIO_ALIMENTACION
 
 
 PERSONAL_INICIAL = (
@@ -26,7 +27,7 @@ PERSONAL_INICIAL = (
         "usuario": {
             "email": "admin@temporal.com",
             "alias": "Administrador",
-            "rol": "Administrador",
+            "rol": ROL_ADMINISTRADOR,
             "password": "1234",
             "es_admin": True,
         },
@@ -39,7 +40,7 @@ PERSONAL_INICIAL = (
         "usuario": {
             "email": "jefe@ejemplo.com",
             "alias": "Jefe de Servicio",
-            "rol": "Jefe de Servicio",
+            "rol": ROL_JEFE_SERVICIO,
             "password": "1234",
             "es_admin": False,
         },
@@ -66,7 +67,7 @@ PERSONAL_INICIAL = (
         "usuario": {
             "email": "alimentacion@ejemplo.com",
             "alias": "Servicio de Alimentación",
-            "rol": "Servicio de Alimentación",
+            "rol": ROL_SERVICIO_ALIMENTACION,
             "password": "1234",
             "es_admin": False,
         },
@@ -79,7 +80,7 @@ PERSONAL_INICIAL = (
         "usuario": {
             "email": "comedor@ejemplo.com",
             "alias": "Sector Comedor",
-            "rol": "Sector Comedor",
+            "rol": ROL_SECTOR_COMEDOR,
             "password": "1234",
             "es_admin": False,
         },
@@ -166,7 +167,7 @@ def load_personal_inicial() -> None:
             continue
 
         id_sector_usuario = (
-            id_sector if datos_usuario["rol"] == "Jefe de Servicio" else None
+            id_sector if datos_usuario["rol"] == ROL_JEFE_SERVICIO else None
         )
 
         db.session.add(

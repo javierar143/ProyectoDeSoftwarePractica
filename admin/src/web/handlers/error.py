@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from flask import current_app,jsonify, render_template, request
 
+from src.core.services.auth.api_auth import PortalAccessDeniedError
+
 
 @dataclass
 class HTTPError:
@@ -85,6 +87,16 @@ def forbidden(error):
     return _responder(error_data)
 
 
+def portal_access_denied(error: PortalAccessDeniedError):
+    """Responde con el error centralizado cuando falta un rol operativo."""
+    error_data = HTTPError(
+        code=403,
+        message="Acceso prohibido",
+        description="Tu cuenta no tiene un rol operativo habilitado para acceder al Portal. Contactá al administrador",
+    )
+    return _responder(error_data)
+
+
 def not_found(error):
     """Renderiza la respuesta correspondiente a un error HTTP 404."""
     error_data = HTTPError(
@@ -125,6 +137,7 @@ def register_error_handlers(app) -> None:
     app.register_error_handler(400, bad_request)
     app.register_error_handler(401, unauthorized)
     app.register_error_handler(403, forbidden)
+    app.register_error_handler(PortalAccessDeniedError, portal_access_denied)
     app.register_error_handler(404, not_found)
     app.register_error_handler(409, conflict)
     app.register_error_handler(500, internal_server_error)

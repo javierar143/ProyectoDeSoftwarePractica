@@ -8,13 +8,8 @@ from flask import g, jsonify, request
 from src.core.services.auth import api_auth
 from src.core.services.usuarios import permiso as service_permiso
 from src.core.services.usuarios import rol as service_rol
+from src.core.services.roles import ROLES_OPERATIVOS
 
-
-ROLES_OPERATIVOS = {
-    "Jefe de Servicio",
-    "Servicio de Alimentación",
-    "Sector Comedor",
-}
 
 ACCOUNT_BLOCKED_MESSAGE = "La cuenta está bloqueada. Contactá al administrador."
 
